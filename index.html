@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Viajeros del Tiempo: Reto de Física (S6 + S7)</title>
+<style>
+:root{--bg:#eef2fb;--card:#fff;--ink:#1d2433;--mut:#5b6478;--pri:#2b4c9b;--on:#fff;--acc:#1b7f79;--ok:#1f8f4e;--okbg:#dff5e8;--bad:#c0392b;--badbg:#fbe3e0;--warn:#8a5a00;--warnbg:#fff3d6;--line:#d3daea}
+@media(prefers-color-scheme:dark){:root{--bg:#121724;--card:#1d2434;--ink:#eef1f8;--mut:#a9b1c6;--pri:#7fa0ff;--on:#0e1422;--acc:#4cc9c0;--ok:#4cc38a;--okbg:#17392b;--bad:#ff7a6b;--badbg:#472320;--warn:#ffd27a;--warnbg:#3b2f12;--line:#33405a}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+.wrap{max-width:760px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.hide{display:none!important}
+h1{margin:0 0 4px;font-size:1.7rem;color:var(--pri);line-height:1.2}
+h2{margin:18px 0 8px;font-size:1.15rem;color:var(--pri)}
+h3{margin:14px 0 6px;font-size:1.02rem;color:var(--pri)}
+.sub{color:var(--mut);margin:0 0 14px}
+.emoji{font-size:2.4rem;line-height:1}
+ul,ol{padding-left:22px;margin:6px 0}
+li{margin:4px 0}
+.modes{display:grid;gap:10px;margin:14px 0}
+.mode{font:inherit;text-align:left;border:2px solid var(--pri);background:var(--card);color:var(--ink);border-radius:12px;padding:12px 14px;cursor:pointer}
+.mode b{display:block;color:var(--pri);font-size:1.05rem}
+.mode span{color:var(--mut);font-size:.92rem}
+.mode:hover,.mode:focus-visible{background:var(--pri);outline:none}
+.mode:hover b,.mode:hover span,.mode:focus-visible b,.mode:focus-visible span{color:var(--on)}
+.btn{font:inherit;font-weight:700;border:0;border-radius:10px;padding:11px 18px;cursor:pointer;background:var(--pri);color:var(--on)}
+.btn.alt{background:transparent;color:var(--pri);border:2px solid var(--pri)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin:8px 0 14px}
+.bar>i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
+.meta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:var(--mut);font-size:.92rem}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 4px}
+.chip{font-size:.78rem;font-weight:700;border-radius:99px;padding:3px 10px;background:var(--line);color:var(--ink)}
+.chip.t{background:var(--pri);color:var(--on)}
+.q{font-size:1.15rem;font-weight:700;margin:10px 0 14px}
+.opts{display:grid;gap:10px}
+.opt{font:inherit;text-align:left;width:100%;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:12px 14px;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--pri)}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}
+.opt:disabled{cursor:default}
+input.txt,textarea.txt{font:inherit;width:100%;border:2px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--card);color:var(--ink)}
+input.txt:focus,textarea.txt:focus{outline:none;border-color:var(--pri)}
+textarea.txt{min-height:110px;resize:vertical}
+label.lb{display:block;font-weight:700;margin-bottom:6px;color:var(--mut);font-size:.92rem}
+.blank{display:inline-block;min-width:90px;border-bottom:3px solid var(--pri);margin:0 4px}
+.fb{margin-top:14px;padding:12px 14px;border-radius:12px}
+.fb.ok{background:var(--okbg);border:1px solid var(--ok)}
+.fb.bad{background:var(--badbg);border:1px solid var(--bad)}
+.fb.info{background:var(--warnbg);border:1px solid var(--warn)}
+.hint{margin-top:8px;color:var(--warn);font-weight:700}
+.model{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--warnbg);border:1px solid var(--warn)}
+.score{font-size:2.6rem;font-weight:800;color:var(--pri);text-align:center;margin:4px 0}
+.medal{font-size:3rem;text-align:center}
+.center{text-align:center}
+.rev{list-style:none;padding:0;margin:0}
+.rev li{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+.rev li.g{border-left:6px solid var(--ok)}
+.rev li.b{border-left:6px solid var(--bad)}
+.rev .qq{font-weight:700}
+.rev .aa{margin-top:4px}
+.rev .ee{margin-top:4px;color:var(--mut);font-size:.93rem}
+.rev .mine{color:var(--bad);font-size:.93rem}
+details.dyn{border:2px dashed var(--acc);border-radius:14px;padding:4px 14px;margin-top:16px;background:var(--card)}
+details.dyn>summary{cursor:pointer;font-weight:800;color:var(--acc);padding:10px 0;font-size:1.05rem}
+.dyn .box{background:var(--warnbg);border-radius:10px;padding:8px 12px;margin:10px 0}
+.pts{width:100%;border-collapse:collapse;margin:8px 0;font-size:.95rem}
+.pts td,.pts th{border:1px solid var(--line);padding:6px 8px;text-align:left}
+.pts th{background:var(--line)}
+footer{text-align:center;color:var(--mut);font-size:.85rem;padding:6px 0 20px}
+button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media(max-width:480px){.wrap{padding:10px}.card{padding:15px}h1{font-size:1.45rem}}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+<!-- ================= INICIO ================= -->
+<section id="intro" class="card">
+  <div class="emoji">⏳🔭</div>
+  <h1>Viajeros del Tiempo</h1>
+  <p class="sub">Reto de Física · De la Edad Antigua a Newton · 1.° de secundaria</p>
+
+  <h2>¿Cómo se juega?</h2>
+  <ol>
+    <li>Elige tu reto: <b>Fila A</b>, <b>Fila B</b> o el <b>Reto completo</b>.</li>
+    <li>Hay tres tipos de preguntas: <b>🔘 Marca</b> la alternativa correcta, <b>✏️ Completa</b> con una palabra y <b>📝 Escribe</b> la respuesta con tus palabras.</li>
+    <li>Después de cada pregunta verás si acertaste y una explicación corta.</li>
+    <li>Al final verás tu puntaje y <b>todas las respuestas</b> para repasar.</li>
+    <li>Puedes jugar <b>todas las veces que quieras</b>: las preguntas cambian de orden cada vez.</li>
+  </ol>
+
+  <h2>Elige tu reto</h2>
+  <div class="modes">
+    <button class="mode" data-mode="A"><b>🅰️ Fila A · 10 preguntas</b><span>5 para marcar · 4 para completar · 1 para escribir</span></button>
+    <button class="mode" data-mode="B"><b>🅱️ Fila B · 10 preguntas</b><span>5 para marcar · 4 para completar · 1 para escribir</span></button>
+    <button class="mode" data-mode="ALL"><b>🏆 Reto completo · 20 preguntas</b><span>Las dos filas juntas. ¡Para los verdaderos sabios del tiempo!</span></button>
+  </div>
+
+  <template id="dynTpl">
+    <summary>🎲 Dinámica en equipo: «Duelo de Viajeros del Tiempo»</summary>
+    <p>¿Quieren jugar con sus compañeros? Así se hace, paso a paso.</p>
+
+    <h3>🧰 Lo que necesitan</h3>
+    <ul>
+      <li>Un celular, tablet o computadora por equipo (con este juego abierto).</li>
+      <li>Una hoja y un lápiz para anotar los puntos.</li>
+    </ul>
+
+    <h3>👥 Paso 1. Formen equipos y elijan un nombre</h3>
+    <p>Equipos de 3 o 4 compañeros. Pónganle a su equipo el nombre de un científico: <i>Los Arquímedes</i>, <i>Las Kepler</i>, <i>Los Newton</i>…</p>
+
+    <h3>🎭 Paso 2. Repartan los roles</h3>
+    <ul>
+      <li>🧭 <b>Piloto:</b> maneja el dispositivo y lee la pregunta en voz alta.</li>
+      <li>✍️ <b>Escriba:</b> anota los puntos del equipo en la hoja.</li>
+      <li>⏱️ <b>Cronometrista:</b> cuenta 20 segundos para cada pregunta.</li>
+      <li>🎤 <b>Capitán:</b> da la respuesta final del equipo.</li>
+    </ul>
+    <p>Cada 5 preguntas, ¡cambien de rol!</p>
+
+    <h3>▶️ Paso 3. Todos juegan el mismo reto</h3>
+    <p>Todos los equipos eligen el mismo reto (Fila A, Fila B o Reto completo) y empiezan a la vez.</p>
+
+    <h3>🗣️ Paso 4. En cada pregunta</h3>
+    <ol>
+      <li>El Piloto lee la pregunta en voz alta.</li>
+      <li>Tienen <b>20 segundos</b> para conversar <b>en voz baja</b>. ¡Nada de gritar la respuesta!</li>
+      <li>El Capitán responde en el juego.</li>
+    </ol>
+
+    <h3>⭐ Paso 5. Puntos</h3>
+    <table class="pts">
+      <tr><th>Qué pasó</th><th>Puntos</th></tr>
+      <tr><td>Acertaron a la primera</td><td>2 puntos</td></tr>
+      <tr><td>Fallaron, pero el Piloto lee la explicación y el equipo la repite con sus palabras</td><td>1 punto</td></tr>
+      <tr><td>Fallaron y no pudieron explicarla</td><td>0 puntos</td></tr>
+    </table>
+    <p>En las preguntas de <b>escribir</b>, el equipo escribe una sola respuesta entre todos, la compara con la respuesta modelo y decide con honestidad si acertó.</p>
+
+    <h3>🎤 Paso 6. Ronda final: «Explícale a la clase»</h3>
+    <p>Cada equipo elige <b>la pregunta que más le costó</b> y la explica en 30 segundos <b>sin leer</b>. Si la clase la entiende, ¡ganan <b>+2 puntos</b>! (El profesor decide).</p>
+
+    <h3>🏅 Paso 7. ¿Quién gana?</h3>
+    <p>Suma los puntos con tu Escriba. El equipo con más puntos recibe el título <b>«Equipo Sabio del Tiempo»</b>.</p>
+
+    <div class="box">
+      <b>Reglas de oro</b>
+      <ul>
+        <li>Sé honesto: no mires las respuestas antes de contestar.</li>
+        <li>Respeta los turnos y escucha las ideas de todos.</li>
+        <li>Equivocarse es parte de aprender: lo importante es entender por qué.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <b>🏠 Versión en casa</b>
+      <p>Juega solo, las veces que quieras. Después, cuéntale a alguien de tu familia <b>lo más sorprendente</b> que aprendiste sobre cómo nació la Física.</p>
+    </div>
+  </template>
+  <details class="dyn" id="dynIntro"></details>
+</section>
+
+<!-- ================= JUEGO ================= -->
+<section id="quiz" class="card hide">
+  <div class="meta"><span id="num"></span><span id="pts"></span></div>
+  <div class="bar"><i id="prog"></i></div>
+  <div class="chips" id="chips"></div>
+  <div class="q" id="q"></div>
+  <div id="area"></div>
+  <div class="fb hide" id="fb" role="status" aria-live="polite"></div>
+  <div class="row"><button class="btn hide" id="next">Siguiente</button></div>
+</section>
+
+<!-- ================= FINAL ================= -->
+<section id="end" class="card hide">
+  <div class="medal" id="medal"></div>
+  <h1 class="center" id="title"></h1>
+  <div class="score" id="final"></div>
+  <p class="center" id="msg"></p>
+  <div class="row" style="justify-content:center">
+    <button class="btn" id="again">Jugar otra vez</button>
+    <button class="btn alt" id="home">Elegir otro reto</button>
+  </div>
+
+  <h2>📘 Respuestas de las preguntas</h2>
+  <p class="sub">Repásalas con calma: así aprendes de lo que te faltó.</p>
+  <ol class="rev" id="rev"></ol>
+
+  <details class="dyn" id="dynEnd"></details>
+</section>
+
+<footer>I.E.P. Wise House School · Física 1.° de secundaria · Prof. Enzo Antara</footer>
+</main>
+
+<script>
+/* ===================== BANCO DE PREGUNTAS =====================
+   type: "m" marcar (la primera opción de "o" es la correcta; se barajan)
+         "c" completar con una palabra ("ans" = respuestas aceptadas)
+         "e" escribir (el alumno compara con la respuesta modelo)        */
+const BANK = [
+/* ---------- FILA A ---------- */
+{id:"A1",fila:"A",type:"m",ses:"S6",
+ q:"Hace miles de años nadie sabía qué era un trueno. En la época mitológica, ¿cómo se explicaba?",
+ o:["Con mitos: un dios (como Thor) lo provocaba","Con experimentos de laboratorio","Con fórmulas matemáticas","Con microscopios y telescopios"],
+ e:"Los mitos llenaron el vacío de conocimientos: los dioses eran los responsables de todo lo existente."},
+{id:"A2",fila:"A",type:"m",ses:"S6",
+ q:"Claudio Ptolomeo escribió el Almagesto. ¿Qué sistema expuso en esa obra?",
+ o:["El sistema geocéntrico (Tierra en el centro)","El sistema atomístico","Un universo infinito (Apeiron)","La Tierra se mueve alrededor del Sol"],
+ e:"Ptolomeo expuso el sistema geocéntrico, que prevaleció 1400 años en la Edad Media. Hoy sabemos que la Tierra no es el centro del universo."},
+{id:"A3",fila:"A",type:"m",ses:"S7",
+ q:"¿Qué tuvo una marcada influencia en el lento desarrollo científico de la Edad Media?",
+ o:["La Iglesia católica y su dogma","La Escuela de Ciencias de Bagdad","La invención de la imprenta","La Universidad de París"],
+ e:"El dogma de que solo hay conocimiento en Dios y la Santa Inquisición frenaron las preguntas científicas. Por eso se le llama la época del oscurantismo."},
+{id:"A4",fila:"A",type:"m",ses:"S7",
+ q:"Gracias a las precisas observaciones de Tycho Brahe, ¿quién enunció las tres leyes del movimiento de los cuerpos celestes?",
+ o:["Johannes Kepler","Isaac Newton","Galileo Galilei","Nicolás Copérnico"],
+ e:"Kepler usó los datos de Tycho Brahe para formular sus tres leyes y llevó la astronomía a un nivel bien fundamentado."},
+{id:"A5",fila:"A",type:"m",ses:"S7",
+ q:"Si en el vacío (sin aire) sueltas a la vez un libro y una hoja de papel, según lo que estudió Galileo…",
+ o:["Caen al mismo tiempo","El libro cae primero porque pesa más","La hoja cae primero","Ninguno de los dos cae"],
+ e:"Galileo estudió la caída libre y criticó las ideas de Aristóteles: sin resistencia del aire, todos los cuerpos caen igual. En el aire, la hoja abierta se frena y llega después."},
+{id:"A6",fila:"A",type:"c",ses:"S6",
+ q:"La civilización de los ___ fue la primera en observar las estrellas con tanta precisión que podía predecir eclipses.",
+ ans:["babilonios"],show:"babilonios",
+ e:"Los babilonios. Los sumerios inventaron la rueda y la escritura, y los egipcios excavaron canales de regadío en el Nilo."},
+{id:"A7",fila:"A",type:"c",ses:"S6",
+ q:"Según Demócrito, si cortas un objeto en trozos cada vez más pequeños, llegarás a una partícula indivisible llamada ___.",
+ ans:["atomo"],show:"átomo",
+ e:"Demócrito planteó la teoría atomística: la materia está hecha de pequeñísimas partículas llamadas átomos."},
+{id:"A8",fila:"A",type:"c",ses:"S7",
+ q:"Gutenberg inventó la ___, que ayudó a difundir el conocimiento por toda Europa.",
+ ans:["imprenta"],show:"imprenta",
+ e:"La impresión de libros permitió un desarrollo del saber como no se había logrado antes."},
+{id:"A9",fila:"A",type:"c",ses:"S7",
+ q:"Isaac Newton definió las leyes del movimiento y la ley de gravitación universal en su obra llamada ___.",
+ ans:["principia"],show:"Principia",
+ e:"En Philosophiae Naturalis Principia Mathematica, conocida como Principia, considerada la obra más importante de la historia de la ciencia."},
+{id:"A10",fila:"A",type:"e",ses:"S6",
+ q:"Aristóteles decía que mientras más pesado es un objeto, más rápido cae. Pero al soltar la misma hoja de papel abierta y hecha bolita (pesan igual), la bolita llega primero. ¿Qué demuestra este experimento?",
+ model:"Que la idea de Aristóteles no explica todo: la forma del objeto y el aire también influyen en la caída.",
+ e:"Hoy sabemos que las ideas de Aristóteles sobre la caída de los cuerpos no son del todo ciertas: el aire también influye."},
+
+/* ---------- FILA B ---------- */
+{id:"B1",fila:"B",type:"m",ses:"S6",
+ q:"La palabra «Física» viene del vocablo griego physis. ¿Qué significa?",
+ o:["Naturaleza","Medida","Número","Energía"],
+ e:"Physis significa naturaleza. La Física es la ciencia que estudia los fenómenos de la naturaleza."},
+{id:"B2",fila:"B",type:"m",ses:"S6",
+ q:"Arquímedes dijo: «Dadme un punto de apoyo y moveré el mundo». ¿Con qué descubrimiento suyo se relaciona?",
+ o:["La ley de las palancas","El sistema geocéntrico","La teoría atomística","Los cuatro elementos"],
+ e:"La ley de las palancas, de gran empleo desde entonces. El sistema geocéntrico es de Ptolomeo."},
+{id:"B3",fila:"B",type:"m",ses:"S7",
+ q:"¿Quién fue el pionero en el desarrollo de la teoría de la luz y la visión en el mundo árabe?",
+ o:["Al-Hazen","Averroes","William Gilbert","Johannes Kepler"],
+ e:"Al-Hazen estudió la luz y la visión. Averroes, en cambio, realizó estudios sobre la atracción magnética."},
+{id:"B4",fila:"B",type:"m",ses:"S7",
+ q:"¿Qué descubrió Galileo Galilei cuando dirigió su telescopio hacia el cielo en 1609?",
+ o:["Cuatro satélites de Júpiter","Los anillos de Saturno","Las tres leyes del movimiento","El cálculo diferencial e integral"],
+ e:"Galileo descubrió cuatro satélites de Júpiter y que Venus gira alrededor del Sol. Por defender esas ideas fue llevado ante la Santa Inquisición. Los anillos de Saturno los descubrió Huygens."},
+{id:"B5",fila:"B",type:"m",ses:"S7",
+ q:"¿Qué método reclamaba Francis Bacon para el trabajo científico?",
+ o:["El método inductivo","El método deductivo","El método dialéctico","El método práctico"],
+ e:"Bacon pedía experimentos ordenados y planificados. Desde el siglo XVII el método científico entra en la investigación."},
+{id:"B6",fila:"B",type:"c",ses:"S6",
+ q:"El filósofo ___ de Mileto llevó a Grecia los conocimientos de matemática y astronomía de Egipto y Babilonia.",
+ ans:["tales"],show:"Tales",
+ e:"Tales de Mileto fue el primero en hacerlo y su «Escuela» formó a notables filósofos como Anaximandro y Pitágoras."},
+{id:"B7",fila:"B",type:"c",ses:"S6",
+ q:"Empédocles propuso que todo está formado por agua, aire, tierra y ___.",
+ ans:["fuego"],show:"fuego",
+ e:"Empédocles propuso los cuatro elementos: agua, aire, tierra y fuego."},
+{id:"B8",fila:"B",type:"c",ses:"S7",
+ q:"Copérnico propuso un sistema con el Sol en el centro del universo, llamado sistema ___.",
+ ans:["heliocentrico"],show:"heliocéntrico",
+ e:"Heliocéntrico significa Sol al centro. En su obra Revoluciones, la Tierra es un planeta más que gira alrededor del Sol."},
+{id:"B9",fila:"B",type:"c",ses:"S7",
+ q:"El físico holandés Christiaan Huygens descubrió los anillos del planeta ___.",
+ ans:["saturno"],show:"Saturno",
+ e:"Huygens vio la luz como una onda mecánica y perfeccionó el telescopio: descubrió los anillos de Saturno y su satélite Titán."},
+{id:"B10",fila:"B",type:"e",ses:"S6",
+ q:"Un clavo pequeño se hunde, pero un barco enorme de metal flota. ¿Qué descubrimiento de Arquímedes ayuda a entender este hecho?",
+ model:"El principio de Arquímedes (la ley de la hidrostática).",
+ e:"Arquímedes descubrió la ley de la hidrostática. Aristóteles creía que lo pesado siempre se hunde, y eso no es del todo cierto."}
+];
+
+const TEMA = {S6:"📜 Edad Antigua", S7:"🔭 Edad Media a Newton"};
+const TIPO = {m:"🔘 Marca", c:"✏️ Completa", e:"📝 Escribe"};
+
+/* ===================== UTILIDADES ===================== */
+const $ = id => document.getElementById(id);
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const norm = s => String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z\s]/g, " ").replace(/\s+/g, " ").trim().replace(/^(el|la|los|las|un|una)\s+/, "");
+function lev(a, b) {
+  const m = a.length, n = b.length, d = Array.from({length: m + 1}, (_, i) => [i, ...Array(n).fill(0)]);
+  for (let j = 1; j <= n; j++) d[0][j] = j;
+  for (let i = 1; i <= m; i++) for (let j = 1; j <= n; j++)
+    d[i][j] = Math.min(d[i-1][j] + 1, d[i][j-1] + 1, d[i-1][j-1] + (a[i-1] === b[j-1] ? 0 : 1));
+  return d[m][n];
+}
+function acierta(texto, ans) {
+  const n = norm(texto);
+  if (!n) return false;
+  return ans.some(a => {
+    const na = norm(a), tol = na.length >= 10 ? 2 : na.length >= 6 ? 1 : 0;
+    return n === na || n.startsWith(na + " ") || lev(n, na) <= tol;
+  });
+}
+function show(id) { ["intro", "quiz", "end"].forEach(s => $(s).classList.toggle("hide", s !== id)); window.scrollTo(0, 0); }
+
+/* ===================== ESTADO ===================== */
+let mode = "ALL", set = [], i = 0, score = 0, log = [], answered = false;
+
+function start(m) {
+  mode = m || mode;
+  const pool = mode === "ALL" ? BANK : BANK.filter(x => x.fila === mode);
+  set = shuffle(pool).map(x => x.type === "m" ? Object.assign({}, x, { ok: x.o[0], opts: shuffle(x.o) }) : x);
+  i = 0; score = 0; log = [];
+  show("quiz"); render();
+}
+
+function render() {
+  const c = set[i]; answered = false;
+  $("num").textContent = "Pregunta " + (i + 1) + " de " + set.length;
+  $("pts").textContent = "⭐ Aciertos: " + score;
+  $("prog").style.width = (i / set.length * 100) + "%";
+  const chips = $("chips"); chips.innerHTML = "";
+  [[TIPO[c.type], "chip t"], [TEMA[c.ses], "chip"], [mode === "ALL" ? "Fila " + c.fila : "", "chip"]].forEach(([t, cl]) => {
+    if (!t) return; const s = document.createElement("span"); s.className = cl; s.textContent = t; chips.appendChild(s);
+  });
+  const q = $("q"); q.innerHTML = "";
+  if (c.type === "c") {
+    c.q.split("___").forEach((p, k, arr) => {
+      q.appendChild(document.createTextNode(p));
+      if (k < arr.length - 1) { const b = document.createElement("span"); b.className = "blank"; b.innerHTML = "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"; q.appendChild(b); }
+    });
+  } else q.textContent = c.q;
+  $("fb").className = "fb hide"; $("fb").textContent = "";
+  $("next").classList.add("hide");
+  const area = $("area"); area.innerHTML = "";
+
+  if (c.type === "m") {
+    const box = document.createElement("div"); box.className = "opts";
+    c.opts.forEach(t => {
+      const b = document.createElement("button"); b.className = "opt"; b.textContent = t;
+      b.onclick = () => resolveM(b, t); box.appendChild(b);
+    });
+    area.appendChild(box);
+  } else if (c.type === "c") {
+    const lb = document.createElement("label"); lb.className = "lb"; lb.htmlFor = "inp"; lb.textContent = "Escribe una sola palabra:";
+    const inp = document.createElement("input"); inp.id = "inp"; inp.className = "txt"; inp.type = "text";
+    inp.autocomplete = "off"; inp.autocapitalize = "off"; inp.spellcheck = false;
+    inp.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); if (!answered) checkC(); else $("next").click(); } });
+    const row = document.createElement("div"); row.className = "row";
+    const ok = document.createElement("button"); ok.className = "btn"; ok.id = "chk"; ok.textContent = "Comprobar"; ok.onclick = checkC;
+    const hint = document.createElement("button"); hint.className = "btn alt"; hint.id = "hintBtn"; hint.textContent = "💡 Pista";
+    hint.onclick = () => {
+      const w = c.show; const h = $("hintTxt");
+      h.textContent = "Pista: empieza con «" + w[0].toUpperCase() + "» y tiene " + w.length + " letras.";
+    };
+    const ht = document.createElement("div"); ht.className = "hint"; ht.id = "hintTxt";
+    row.append(ok, hint);
+    area.append(lb, inp, row, ht);
+    setTimeout(() => inp.focus(), 50);
+  } else {
+    const lb = document.createElement("label"); lb.className = "lb"; lb.htmlFor = "inp"; lb.textContent = "Escribe tu respuesta con tus propias palabras:";
+    const ta = document.createElement("textarea"); ta.id = "inp"; ta.className = "txt"; ta.placeholder = "Escribe aquí…";
+    const row = document.createElement("div"); row.className = "row";
+    const rv = document.createElement("button"); rv.className = "btn"; rv.id = "revBtn"; rv.textContent = "Ver la respuesta modelo"; rv.onclick = revealE;
+    row.append(rv);
+    area.append(lb, ta, row);
+  }
+}
+
+/* ---- Marcar ---- */
+function resolveM(btn, t) {
+  if (answered) return; answered = true;
+  const c = set[i], good = t === c.ok;
+  document.querySelectorAll(".opt").forEach(b => { b.disabled = true; if (b.textContent === c.ok) b.classList.add("ok"); });
+  if (!good) btn.classList.add("bad");
+  finishQ(c, good, t, good ? null : "La respuesta era: " + c.ok + ". ");
+}
+
+/* ---- Completar ---- */
+function checkC() {
+  if (answered) return;
+  const c = set[i], inp = $("inp"), val = inp.value.trim();
+  if (!val) { const h = $("hintTxt"); h.textContent = "Escribe una palabra antes de comprobar."; inp.focus(); return; }
+  answered = true;
+  const good = acierta(val, c.ans);
+  inp.disabled = true; $("chk").disabled = true; $("hintBtn").disabled = true; $("hintTxt").textContent = "";
+  finishQ(c, good, val, good ? null : "La palabra correcta era: " + c.show + ". ");
+}
+
+/* ---- Escribir ---- */
+function revealE() {
+  const c = set[i], ta = $("inp");
+  if (ta.value.trim().length < 3) { ta.focus(); ta.placeholder = "Primero escribe tu respuesta (¡aunque sea corta!)…"; return; }
+  ta.disabled = true; $("revBtn").classList.add("hide");
+  const area = $("area");
+  const m = document.createElement("div"); m.className = "model";
+  const t = document.createElement("b"); t.textContent = "✅ Respuesta modelo: ";
+  m.append(t, document.createTextNode(c.model));
+  const p = document.createElement("p"); p.textContent = "Compara con la tuya. ¿Dijiste la misma idea? Sé honesto contigo mismo:";
+  const row = document.createElement("div"); row.className = "row";
+  const y = document.createElement("button"); y.className = "btn"; y.textContent = "😎 Sí, dije lo mismo";
+  const n = document.createElement("button"); n.className = "btn alt"; n.textContent = "🤔 Me faltó algo";
+  y.onclick = () => selfE(true); n.onclick = () => selfE(false);
+  row.append(y, n);
+  area.append(m, p, row);
+  area._mine = ta.value.trim();
+}
+function selfE(good) {
+  if (answered) return; answered = true;
+  const c = set[i], area = $("area");
+  area.querySelectorAll(".row button").forEach(b => b.disabled = true);
+  finishQ(c, good, area._mine, null);
+}
+
+/* ---- Cierre de cada pregunta ---- */
+function finishQ(c, good, mine, prefix) {
+  if (good) score++;
+  log.push({ c, good, mine });
+  $("pts").textContent = "⭐ Aciertos: " + score;
+  const fb = $("fb");
+  fb.className = "fb " + (good ? "ok" : "bad");
+  fb.textContent = (good ? "✅ ¡Correcto! " : "❌ Casi. ") + (prefix || "") + c.e;
+  $("next").textContent = i === set.length - 1 ? "Ver mi resultado" : "Siguiente";
+  $("next").classList.remove("hide");
+  $("next").focus();
+}
+
+/* ---- Final ---- */
+function finish() {
+  $("prog").style.width = "100%";
+  const pct = score / set.length;
+  const r = pct >= .9 ? ["🏆", "¡Sabio del Tiempo!", "¡Excelente! Dominas cómo nació y creció la Física."]
+        : pct >= .7 ? ["🥈", "Viajero experto", "¡Muy bien! Repasa las respuestas de abajo y llegarás a sabio."]
+        : pct >= .5 ? ["🔭", "Aprendiz de la Física", "Vas por buen camino. Lee otra vez tu ficha y vuelve a intentarlo."]
+        : ["📚", "Explorador del tiempo", "Es un buen comienzo. Repasa la ficha y juega de nuevo: ¡cada intento te acerca!"];
+  $("medal").textContent = r[0]; $("title").textContent = r[1]; $("msg").textContent = r[2];
+  $("final").textContent = score + " / " + set.length;
+  const ol = $("rev"); ol.innerHTML = "";
+  log.forEach((l, k) => {
+    const li = document.createElement("li"); li.className = l.good ? "g" : "b";
+    const q = document.createElement("div"); q.className = "qq";
+    q.textContent = (k + 1) + ". " + (l.good ? "✅ " : "❌ ") + l.c.q.replace("___", "______");
+    const a = document.createElement("div"); a.className = "aa";
+    const ans = l.c.type === "m" ? l.c.ok : l.c.type === "c" ? l.c.show : l.c.model;
+    const b = document.createElement("b"); b.textContent = "Respuesta: " + ans;
+    a.appendChild(b);
+    li.append(q, a);
+    if (!l.good && l.c.type !== "e") { const m = document.createElement("div"); m.className = "mine"; m.textContent = "Tú pusiste: " + l.mine; li.appendChild(m); }
+    const e = document.createElement("div"); e.className = "ee"; e.textContent = l.c.e;
+    li.appendChild(e);
+    ol.appendChild(li);
+  });
+  show("end");
+}
+
+/* ---- Eventos ---- */
+document.querySelectorAll(".mode").forEach(b => b.onclick = () => start(b.dataset.mode));
+$("next").onclick = () => { i++; i < set.length ? render() : finish(); };
+$("again").onclick = () => start(mode);
+$("home").onclick = () => show("intro");
+["dynIntro", "dynEnd"].forEach(id => $(id).appendChild($("dynTpl").content.cloneNode(true)));
+</script>
+</body>
+</html>
